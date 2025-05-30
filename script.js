@@ -5,37 +5,37 @@ const portfolioData = {
             title: "E-Commerce Platform",
             description: "A full-stack e-commerce web application with user authentication, product management, shopping cart, and payment integration.",
             technologies: ["React", "Node.js", "MongoDB", "Stripe"],
-            gradient: "linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8))"
+            gradient: "linear-gradient(135deg, rgba(45, 53, 97, 0.8), rgba(26, 26, 46, 0.8))"
         },
         {
             title: "Weather App",
             description: "A responsive weather application that provides real-time weather data with location-based forecasts and interactive maps.",
             technologies: ["JavaScript", "API Integration", "CSS3", "HTML5"],
-            gradient: "linear-gradient(135deg, rgba(240, 147, 251, 0.8), rgba(245, 87, 108, 0.8))"
+            gradient: "linear-gradient(135deg, rgba(35, 35, 65, 0.8), rgba(20, 20, 40, 0.8))"
         },
         {
             title: "Task Management System",
             description: "A collaborative task management tool with real-time updates, team collaboration features, and progress tracking.",
             technologies: ["Vue.js", "Socket.io", "Express.js", "PostgreSQL"],
-            gradient: "linear-gradient(135deg, rgba(35, 166, 213, 0.8), rgba(35, 213, 171, 0.8))"
+            gradient: "linear-gradient(135deg, rgba(30, 30, 60, 0.8), rgba(40, 40, 80, 0.8))"
         },
         {
             title: "Mobile Fitness App",
             description: "A cross-platform mobile application for fitness tracking with workout plans, progress monitoring, and social features.",
             technologies: ["React Native", "Firebase", "Redux", "Chart.js"],
-            gradient: "linear-gradient(135deg, rgba(238, 119, 82, 0.8), rgba(231, 60, 126, 0.8))"
+            gradient: "linear-gradient(135deg, rgba(25, 25, 50, 0.8), rgba(35, 35, 70, 0.8))"
         },
         {
             title: "Data Visualization Dashboard",
             description: "An interactive dashboard for data analysis and visualization with real-time charts, filters, and export functionality.",
             technologies: ["D3.js", "Python", "Flask", "Chart.js"],
-            gradient: "linear-gradient(135deg, rgba(245, 87, 108, 0.8), rgba(240, 147, 251, 0.8))"
+            gradient: "linear-gradient(135deg, rgba(40, 40, 75, 0.8), rgba(30, 30, 55, 0.8))"
         },
         {
             title: "Blog Platform",
             description: "A modern blogging platform with markdown support, comment system, user profiles, and content management features.",
             technologies: ["Next.js", "TypeScript", "Prisma", "Tailwind CSS"],
-            gradient: "linear-gradient(135deg, rgba(118, 75, 162, 0.8), rgba(102, 126, 234, 0.8))"
+            gradient: "linear-gradient(135deg, rgba(35, 35, 65, 0.8), rgba(45, 45, 85, 0.8))"
         }
     ],
     skills: [
@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Create floating particles
 function createParticles() {
-    const particleCount = 50;
+    const particleCount = 80;
     
     for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement('div');
@@ -114,13 +114,16 @@ function createParticles() {
         particle.style.top = Math.random() * 100 + '%';
         
         // Random animation delay and duration
-        particle.style.animationDelay = Math.random() * 6 + 's';
-        particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        particle.style.animationDelay = Math.random() * 8 + 's';
+        particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
         
-        // Random size
-        const size = Math.random() * 4 + 2;
+        // Random size for star-like effect
+        const size = Math.random() * 3 + 1;
         particle.style.width = size + 'px';
         particle.style.height = size + 'px';
+        
+        // Random opacity for twinkling effect
+        particle.style.opacity = Math.random() * 0.8 + 0.2;
         
         particlesContainer.appendChild(particle);
     }

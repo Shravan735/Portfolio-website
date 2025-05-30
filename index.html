@@ -17,7 +17,6 @@
         <button class="nav-btn" data-section="projects">Projects</button>
         <button class="nav-btn" data-section="skills">Skills</button>
         <button class="nav-btn" data-section="experience">Experience</button>
-        <button class="nav-btn" data-section="contact">Contact</button>
     </div>
 
     <!-- Main container -->
@@ -36,11 +35,11 @@
                     Currently pursuing my degree in Computer Science while building projects that make a difference.
                 </p>
                 <div style="text-align: center; margin-top: 40px;">
-                    <button class="submit-btn" onclick="scrollToSection('contact')" style="margin: 0 10px;">
-                        Get In Touch
-                    </button>
-                    <button class="submit-btn" onclick="scrollToSection('projects')" style="margin: 0 10px; background: linear-gradient(45deg, #f093fb, #f5576c);">
+                    <button class="submit-btn" onclick="scrollToSection('projects')" style="margin: 0 10px;">
                         View Projects
+                    </button>
+                    <button class="submit-btn" onclick="scrollToSection('about')" style="margin: 0 10px; background: linear-gradient(45deg, #2d3561, #1a1a2e);">
+                        Learn More
                     </button>
                 </div>
             </div>
@@ -115,49 +114,7 @@
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="section hidden">
-            <div class="card">
-                <h2 style="color: white; font-size: 2.5em; margin-bottom: 30px; text-align: center;">
-                    <span class="animated-text">Get In Touch</span>
-                </h2>
-                <p style="color: rgba(255,255,255,0.9); text-align: center; font-size: 1.2em; margin-bottom: 30px;">
-                    I'm always open to discussing new opportunities, collaborations, or just having a chat about technology!
-                </p>
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <input type="text" class="form-input" placeholder="Your Name" required id="name">
-                    </div>
-                    <div class="form-group">
-                        <input type="email" class="form-input" placeholder="Your Email" required id="email">
-                    </div>
-                    <div class="form-group">
-                        <input type="text" class="form-input" placeholder="Subject" required id="subject">
-                    </div>
-                    <div class="form-group">
-                        <textarea class="form-input" placeholder="Your Message" rows="5" required id="message"></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">Send Message</button>
-                </form>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
-                    <div style="text-align: center; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
-                        <div style="font-size: 2em; margin-bottom: 10px;">📧</div>
-                        <h4 style="color: white; margin-bottom: 5px;">Email</h4>
-                        <p style="color: rgba(255,255,255,0.8);">shravan.gowda@email.com</p>
-                    </div>
-                    <div style="text-align: center; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
-                        <div style="font-size: 2em; margin-bottom: 10px;">💼</div>
-                        <h4 style="color: white; margin-bottom: 5px;">LinkedIn</h4>
-                        <p style="color: rgba(255,255,255,0.8);">linkedin.com/in/shravangowda</p>
-                    </div>
-                    <div style="text-align: center; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
-                        <div style="font-size: 2em; margin-bottom: 10px;">🐙</div>
-                        <h4 style="color: white; margin-bottom: 5px;">GitHub</h4>
-                        <p style="color: rgba(255,255,255,0.8);">github.com/shravangowda</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+
     </div>
 
     <script src="script.js"></script>

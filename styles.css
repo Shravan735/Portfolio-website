@@ -418,7 +418,7 @@ body {
     top: 0;
     bottom: 0;
     width: 3px;
-    background: linear-gradient(to bottom, #667eea, #764ba2);
+    background: linear-gradient(to bottom, #2d3561, #1a1a2e);
     border-radius: 2px;
 }
 
@@ -426,11 +426,11 @@ body {
     position: relative;
     margin-left: 60px;
     margin-bottom: 40px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(20, 20, 40, 0.4);
     padding: 25px;
     border-radius: 15px;
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(80, 80, 120, 0.3);
     transition: all 0.3s ease;
 }
 
@@ -441,15 +441,15 @@ body {
     top: 20px;
     width: 12px;
     height: 12px;
-    background: #667eea;
+    background: #2d3561;
     border-radius: 50%;
-    border: 3px solid white;
-    box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+    border: 3px solid rgba(200, 200, 255, 0.8);
+    box-shadow: 0 0 10px rgba(45, 53, 97, 0.5);
 }
 
 .timeline-item:hover {
     transform: translateX(10px);
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(30, 30, 50, 0.6);
 }
 
 .timeline-item h3 {
@@ -459,7 +459,7 @@ body {
 }
 
 .timeline-item .timeline-date {
-    color: #667eea;
+    color: #8a8aff;
     font-weight: 600;
     margin-bottom: 10px;
 }
