@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shravan Gowda - Student Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Floating particles background -->
+    <div class="particles"></div>
+
+    <!-- Navigation -->
+    <div class="nav">
+        <button class="nav-btn active" data-section="home">Home</button>
+        <button class="nav-btn" data-section="about">About</button>
+        <button class="nav-btn" data-section="projects">Projects</button>
+        <button class="nav-btn" data-section="skills">Skills</button>
+        <button class="nav-btn" data-section="experience">Experience</button>
+        <button class="nav-btn" data-section="contact">Contact</button>
+    </div>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="card">
+                <h1 style="color: white; font-size: 3.5em; margin-bottom: 20px; text-align: center;">
+                    <span class="animated-text">Shravan Gowda</span>
+                </h1>
+                <h2 style="color: rgba(255,255,255,0.9); font-size: 1.8em; text-align: center; margin-bottom: 30px; font-weight: 300;">
+                    Computer Science Student & Aspiring Software Developer
+                </h2>
+                <p style="color: rgba(255,255,255,0.8); font-size: 1.2em; text-align: center; line-height: 1.8; max-width: 600px; margin: 0 auto;">
+                    Passionate about creating innovative solutions and learning cutting-edge technologies. 
+                    Currently pursuing my degree in Computer Science while building projects that make a difference.
+                </p>
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="submit-btn" onclick="scrollToSection('contact')" style="margin: 0 10px;">
+                        Get In Touch
+                    </button>
+                    <button class="submit-btn" onclick="scrollToSection('projects')" style="margin: 0 10px; background: linear-gradient(45deg, #f093fb, #f5576c);">
+                        View Projects
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section hidden">
+            <div class="card">
+                <h2 style="color: white; font-size: 2.5em; margin-bottom: 30px; text-align: center;">
+                    <span class="animated-text">About Me</span>
+                </h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+                    <div>
+                        <p style="color: rgba(255,255,255,0.9); font-size: 1.1em; line-height: 1.8; margin-bottom: 20px;">
+                            I'm a dedicated Computer Science student with a passion for software development and technology innovation. 
+                            My journey in programming started with curiosity and has evolved into a deep commitment to creating 
+                            meaningful digital solutions.
+                        </p>
+                        <p style="color: rgba(255,255,255,0.9); font-size: 1.1em; line-height: 1.8; margin-bottom: 20px;">
+                            I specialize in full-stack development, with experience in modern web technologies, mobile app development, 
+                            and data structures & algorithms. I'm always eager to learn new technologies and take on challenging projects.
+                        </p>
+                        <p style="color: rgba(255,255,255,0.9); font-size: 1.1em; line-height: 1.8;">
+                            When I'm not coding, you can find me exploring new tech trends, contributing to open-source projects, 
+                            or working on personal development initiatives.
+                        </p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 200px; height: 200px; margin: 0 auto; background: linear-gradient(45deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 4em; color: white; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+                            SG
+                        </div>
+                        <h3 style="color: white; margin-top: 20px; font-size: 1.5em;">Computer Science Student</h3>
+                        <p style="color: rgba(255,255,255,0.8); margin-top: 10px;">Aspiring Software Developer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section hidden">
+            <div class="card">
+                <h2 style="color: white; font-size: 2.5em; margin-bottom: 30px; text-align: center;">
+                    <span class="animated-text">My Projects</span>
+                </h2>
+                <div class="project-grid" id="projectGrid">
+                    <!-- Projects will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section hidden">
+            <div class="card">
+                <h2 style="color: white; font-size: 2.5em; margin-bottom: 30px; text-align: center;">
+                    <span class="animated-text">Skills & Technologies</span>
+                </h2>
+                <div class="skills-grid" id="skillsGrid">
+                    <!-- Skills will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section hidden">
+            <div class="card">
+                <h2 style="color: white; font-size: 2.5em; margin-bottom: 30px; text-align: center;">
+                    <span class="animated-text">Experience & Education</span>
+                </h2>
+                <div class="timeline" id="timeline">
+                    <!-- Timeline items will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section hidden">
+            <div class="card">
+                <h2 style="color: white; font-size: 2.5em; margin-bottom: 30px; text-align: center;">
+                    <span class="animated-text">Get In Touch</span>
+                </h2>
+                <p style="color: rgba(255,255,255,0.9); text-align: center; font-size: 1.2em; margin-bottom: 30px;">
+                    I'm always open to discussing new opportunities, collaborations, or just having a chat about technology!
+                </p>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Your Name" required id="name">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Your Email" required id="email">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Subject" required id="subject">
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-input" placeholder="Your Message" rows="5" required id="message"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
+                    <div style="text-align: center; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                        <div style="font-size: 2em; margin-bottom: 10px;">📧</div>
+                        <h4 style="color: white; margin-bottom: 5px;">Email</h4>
+                        <p style="color: rgba(255,255,255,0.8);">shravan.gowda@email.com</p>
+                    </div>
+                    <div style="text-align: center; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                        <div style="font-size: 2em; margin-bottom: 10px;">💼</div>
+                        <h4 style="color: white; margin-bottom: 5px;">LinkedIn</h4>
+                        <p style="color: rgba(255,255,255,0.8);">linkedin.com/in/shravangowda</p>
+                    </div>
+                    <div style="text-align: center; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                        <div style="font-size: 2em; margin-bottom: 10px;">🐙</div>
+                        <h4 style="color: white; margin-bottom: 5px;">GitHub</h4>
+                        <p style="color: rgba(255,255,255,0.8);">github.com/shravangowda</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
