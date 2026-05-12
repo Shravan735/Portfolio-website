@@ -3,14 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shravan Gowda - Student Portfolio</title>
+    <title>Shravan R Gowda | Portfolio</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Floating particles background -->
-    <div class="particles"></div>
-
-    <!-- Navigation -->
     <div class="nav">
         <button class="nav-btn active" data-section="home">Home</button>
         <button class="nav-btn" data-section="about">About</button>
@@ -19,103 +15,71 @@
         <button class="nav-btn" data-section="experience">Experience</button>
     </div>
 
-    <!-- Main container -->
-    <div class="container">
-        <!-- Home Section -->
+    <main class="container">
         <section id="home" class="section active">
-            <div class="card">
-                <h1 style="color: white; font-size: 3.5em; margin-bottom: 20px; text-align: center;">
-                    <span class="animated-text">Shravan Gowda</span>
-                </h1>
-                <h2 style="color: rgba(255,255,255,0.9); font-size: 1.8em; text-align: center; margin-bottom: 30px; font-weight: 300;">
-                    Computer Science Student & Aspiring Software Developer
-                </h2>
-                <p style="color: rgba(255,255,255,0.8); font-size: 1.2em; text-align: center; line-height: 1.8; max-width: 600px; margin: 0 auto;">
-                    Passionate about creating innovative solutions and learning cutting-edge technologies. 
-                    Currently pursuing my degree in Computer Science while building projects that make a difference.
-                </p>
-                <div style="text-align: center; margin-top: 40px;">
-                    <button class="submit-btn" onclick="scrollToSection('projects')" style="margin: 0 10px;">
-                        View Projects
-                    </button>
-                    <button class="submit-btn" onclick="scrollToSection('about')" style="margin: 0 10px; background: linear-gradient(45deg, #2d3561, #1a1a2e);">
-                        Learn More
-                    </button>
+            <div class="card hero-card">
+                <div class="hero-copy">
+                    <p class="eyebrow">Software & Data Engineering</p>
+                    <h1>Shravan R Gowda</h1>
+                    <p class="hero-description">
+                        Computer Science undergraduate focused on data-driven automation and engineering. I build reliable tools for LiveOps workflows, forecasting, and career intelligence systems with a product-quality mindset.
+                    </p>
+                    <p class="contact-links">
+                        <a href="mailto:shravanrg735@gmail.com">shravanrg735@gmail.com</a>
+                        <span>•</span>
+                        <a href="https://linkedin.com/in/shravanrgowda" target="_blank">LinkedIn</a>
+                        <span>•</span>
+                        <a href="https://github.com/Shravan735" target="_blank">GitHub</a>
+                    </p>
+                </div>
+                <div class="hero-actions">
+                    <button class="ghost-btn" onclick="scrollToSection('projects')">Projects</button>
+                    <button class="ghost-btn" onclick="scrollToSection('about')">About</button>
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
         <section id="about" class="section hidden">
             <div class="card">
-                <h2 style="color: white; font-size: 2.5em; margin-bottom: 30px; text-align: center;">
-                    <span class="animated-text">About Me</span>
-                </h2>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+                <h2>About</h2>
+                <p>
+                    I am a data-focused Computer Science student at Sri Siddhartha Institute of Technology, Tumakuru. My work centers on automation, process optimization, and analytics that help teams move faster with fewer manual steps.
+                </p>
+                <div class="info-grid">
                     <div>
-                        <p style="color: rgba(255,255,255,0.9); font-size: 1.1em; line-height: 1.8; margin-bottom: 20px;">
-                            I'm a dedicated Computer Science student with a passion for software development and technology innovation. 
-                            My journey in programming started with curiosity and has evolved into a deep commitment to creating 
-                            meaningful digital solutions.
-                        </p>
-                        <p style="color: rgba(255,255,255,0.9); font-size: 1.1em; line-height: 1.8; margin-bottom: 20px;">
-                            I specialize in full-stack development, with experience in modern web technologies, mobile app development, 
-                            and data structures & algorithms. I'm always eager to learn new technologies and take on challenging projects.
-                        </p>
-                        <p style="color: rgba(255,255,255,0.9); font-size: 1.1em; line-height: 1.8;">
-                            When I'm not coding, you can find me exploring new tech trends, contributing to open-source projects, 
-                            or working on personal development initiatives.
-                        </p>
+                        <h3>Current role</h3>
+                        <p>Intern at Garden City Games — Python automation for LiveOps workflows, patch update preparation, and Google Drive file organization.</p>
                     </div>
-                    <div style="text-align: center;">
-                        <div style="width: 200px; height: 200px; margin: 0 auto; background: linear-gradient(45deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 4em; color: white; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
-                            SG
-                        </div>
-                        <h3 style="color: white; margin-top: 20px; font-size: 1.5em;">Computer Science Student</h3>
-                        <p style="color: rgba(255,255,255,0.8); margin-top: 10px;">Aspiring Software Developer</p>
+                    <div>
+                        <h3>Education</h3>
+                        <p>Sri Siddhartha Institute of Technology, Tumakuru — B.E. Computer Science & Engineering (2022–2026)</p>
+                        <p>Mahesh PU College, Chitradurga — Pre-University (PCMC) (2022)</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Projects Section -->
         <section id="projects" class="section hidden">
             <div class="card">
-                <h2 style="color: white; font-size: 2.5em; margin-bottom: 30px; text-align: center;">
-                    <span class="animated-text">My Projects</span>
-                </h2>
-                <div class="project-grid" id="projectGrid">
-                    <!-- Projects will be dynamically loaded here -->
-                </div>
+                <h2>Projects</h2>
+                <div class="project-grid" id="projectGrid"></div>
             </div>
         </section>
 
-        <!-- Skills Section -->
         <section id="skills" class="section hidden">
             <div class="card">
-                <h2 style="color: white; font-size: 2.5em; margin-bottom: 30px; text-align: center;">
-                    <span class="animated-text">Skills & Technologies</span>
-                </h2>
-                <div class="skills-grid" id="skillsGrid">
-                    <!-- Skills will be dynamically loaded here -->
-                </div>
+                <h2>Skills</h2>
+                <div class="skills-grid" id="skillsGrid"></div>
             </div>
         </section>
 
-        <!-- Experience Section -->
         <section id="experience" class="section hidden">
             <div class="card">
-                <h2 style="color: white; font-size: 2.5em; margin-bottom: 30px; text-align: center;">
-                    <span class="animated-text">Experience & Education</span>
-                </h2>
-                <div class="timeline" id="timeline">
-                    <!-- Timeline items will be dynamically loaded here -->
-                </div>
+                <h2>Experience & Education</h2>
+                <div class="timeline" id="timeline"></div>
             </div>
         </section>
-
-
-    </div>
+    </main>
 
     <script src="script.js"></script>
 </body>
