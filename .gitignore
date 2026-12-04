@@ -1,2 +1,9 @@
-# Ignore local resume copy
+node_modules/
+.env
+.vercel/
+public/content.json
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+npm-debug.log*
 Resume-26.pdf

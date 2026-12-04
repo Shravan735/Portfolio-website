@@ -1,0 +1,81 @@
+{
+  "name": "Shravan Gowda",
+  "role": "Software Development / Data Science / AI / Machine Learning",
+  "positioning": "I’m a problem solver who uses engineering to make real work easier.",
+  "intro": "In college, I saw a gap between what students were learning and what industry roles expected. Later, I explored how forecasting could help make matching retail stock to demand easier. Those observations became the starting points for NextRole and my retail forecasting project.",
+  "email": "shravanrg735@gmail.com",
+  "phone": "+91 89701 28416",
+  "linkedin": "https://linkedin.com/in/shravanrgowda",
+  "github": "https://github.com/Shravan735",
+  "resume": "/static/resume.pdf",
+  "ui": {
+    "skip": "Skip to content",
+    "nav": ["The approach", "Projects", "Experience", "About"],
+    "problemLabel": "THE GAP",
+    "responseLabel": "WHAT I BUILT",
+    "outcomeLabel": "OUTCOME",
+    "availability": "Interested in software development, data science, AI, and machine learning roles",
+    "heroKicker": "Computer Science graduate · Problem solver",
+    "heroTitle": "I look for what doesn’t connect.",
+    "heroAccent": "Then I build across the gap.",
+    "heroLink": "See the problems I worked on",
+    "resumeLabel": "Download résumé",
+    "approachEyebrow": "How I think",
+    "approachTitle": "The work starts before the code.",
+    "projectsEyebrow": "Selected work",
+    "projectsTitle": "The mismatch is the starting point.",
+    "projectTabsLabel": "Choose a problem I noticed",
+    "experienceEyebrow": "Where I’ve applied it",
+    "experienceTitle": "Experience",
+    "aboutEyebrow": "The person behind the work",
+    "aboutTitle": "I pay attention to the problems people run into.",
+    "skillsTitle": "Tools & technologies I’ve worked with",
+    "educationTitle": "Education",
+    "achievementsTitle": "A few milestones",
+    "certificationsTitle": "Certifications",
+    "languagesTitle": "Languages",
+    "footerNote": "Built around the problems worth solving."
+  },
+  "projects": [
+    {
+      "name": "NextRole",
+      "type": "Career Intelligence Platform",
+      "period": "Apr 2025 – May 2025",
+      "problem": "I saw a gap between what students learn in college and what IT roles require. It can be difficult to know which skills to build and how they connect to a career.",
+      "approach": "I developed a career-intelligence platform and structured career-mapping framework that aligns academic skills with evolving IT industry requirements to support informed career planning.",
+      "relationship": { "left": "What students learn", "bridge": "NextRole career map", "right": "What IT roles require" },
+      "outcome": "Presented in a college competition.",
+      "stack": ["HTML", "CSS", "JavaScript", "Python"],
+      "link": "https://github.com/Shravan735/NextRole"
+    },
+    {
+      "name": "Retail Sales Forecasting & Optimization",
+      "type": "Forecasting and restocking insights",
+      "period": "Mar 2026 – Jun 2026",
+      "problem": "Retail planning means matching stock to demand. I wanted to explore how forecasts and recommendations could make that work easier.",
+      "approach": "I developed demand forecasting with Random Forest, XGBoost, and LSTM models. The project generated 3-month forward sales forecasts and category-level restocking recommendations, with an interactive dashboard for sales trends, forecasts, and inventory recommendations.",
+      "relationship": { "left": "Stock on hand", "bridge": "3-month forecast", "right": "Demand ahead" },
+      "outcome": "Presented at Technodea-2026, a national-level project exhibition at SSIT, Tumakuru.",
+      "stack": ["Python", "React.js", "Node.js"],
+      "link": "https://github.com/Shravan735/retail-sales-forecasting-and-optimization"
+    }
+  ],
+  "skills": {
+    "Languages": ["Python", "SQL"],
+    "Database": ["MySQL"],
+    "Tools": ["Git", "GitHub", "Bitbucket", "Jira", "Linux", "AWS S3"],
+    "Data & visualization": ["Power BI", "Microsoft Excel", "Google Sheets"]
+  },
+  "experience": [
+    { "company": "Instawork", "linkedin": "https://www.linkedin.com/company/instawork/posts/", "title": "Intern", "period": "Oct 2026 – Present", "details": ["Work with AWS S3 and Linux command-line tools for cloud-based file handling.", "Use Google Sheets for dashboards, tracking, and documentation across card- and batch-level workflows."] },
+    { "company": "EatClub", "linkedin": "https://www.linkedin.com/company/eatclub-brands/home/", "title": "Web Development Contribution", "period": "Jun 2026 – Sep 2026", "details": ["Developed the Wefit website, in technical review ahead of deployment, and frontend interfaces for an EatClub-owned pizzeria website."] },
+    { "company": "Garden City Games", "linkedin": "https://www.linkedin.com/company/garden-city-games/posts/", "title": "Intern", "period": "Mar 2026 – May 2026", "details": ["Built Python scripts to streamline LSU and Force LSU workflows, reducing repetitive manual preparation.", "Automated LiveOps bundle updates and player-content workflows, improving coordination between development and design teams.", "Automated patch-update CSV modifications to reduce manual intervention and improve update consistency.", "Built a Google Drive automation tool to improve shared-file access and streamline internal file management.", "Contributed to automation and data-focused initiatives across teams.", "Worked on Royal Revolt 2, with exposure to Unity and C/C++."] }
+  ],
+  "education": [
+    { "qualification": "B.E. Computer Science and Engineering", "school": "Sri Siddhartha Institute of Technology, Tumakuru", "period": "Aug 2022 – Jun 2026" },
+    { "qualification": "Pre-University (PCMC)", "school": "Mahesh PU College, Chitradurga", "period": "Jun 2020 – Mar 2022" }
+  ],
+  "achievements": ["Winner, IEEE Case Zero 2025 — murder-mystery-solving competition with 25 teams", "Ranked 4th, Career Vault Mock Placement 2025", "Rajyapuraskar Award (Scouts & Guides)", "Zonal-level cricket player"],
+  "certifications": ["IBM Data Analysis Fundamentals (2025)", "NPTEL Cloud Computing (2024)", "Udemy ML for Python Developers (2024)"],
+  "languages": ["Kannada (Fluent)", "English (Fluent)", "Hindi (Fluent)"]
+}
