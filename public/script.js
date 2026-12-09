@@ -50,6 +50,20 @@ function setupCursorAnimation() {
   });
 }
 
+function renderHeroIntro(copy) {
+  const root = $('[data-content="intro"]');
+  if (!root || !copy) return;
+  const firstSentenceEnd = copy.indexOf('. ');
+  if (firstSentenceEnd < 0) {
+    root.textContent = copy;
+    return;
+  }
+  root.replaceChildren(
+    text('span', copy.slice(0, firstSentenceEnd + 1), 'hero-intro-lead'),
+    text('span', copy.slice(firstSentenceEnd + 2), 'hero-intro-rest')
+  );
+}
+
 async function loadPortfolio() {
   const response = await fetch('/content.json');
   if (!response.ok) throw new Error('Portfolio content could not be loaded.');
@@ -63,6 +77,7 @@ async function loadPortfolio() {
     const value = content[node.dataset.content];
     if (value) node.textContent = value;
   });
+  renderHeroIntro(content.intro);
   $$('[data-content-href]').forEach((node) => {
     const value = content[node.dataset.contentHref];
     if (value) {
@@ -77,6 +92,7 @@ async function loadPortfolio() {
   });
   renderProjects(content.projects, content.ui);
   renderExperience(content.experience);
+  renderRecommendation(content.recommendation);
   renderSkills(content.skills);
   renderAbout(content);
   renderSocial(content);
@@ -91,150 +107,38 @@ function renderProjects(projects, labels) {
   const root = $('#project-list');
   root.replaceChildren();
   if (!projects.length) return;
-
-    const tabs = text('div', '', 'project-switcher');
-  tabs.setAttribute('role', 'tablist');
-    tabs.setAttribute('aria-label', labels.projectTabsLabel || 'Choose a project');
-  const panels = text('div', '', 'project-panels');
-
-  projects.forEach((project, index) => {
-    const panelId = `project-panel-${index + 1}`;
-    const tabId = `project-tab-${index + 1}`;
-    const tab = text('button', '', 'project-switch');
-    tab.type = 'button';
-    tab.id = tabId;
-    tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-controls', panelId);
-    tab.setAttribute('aria-selected', String(index === 0));
-    tab.tabIndex = index === 0 ? 0 : -1;
-    const tabCopy = text('span', '', 'project-switch-copy');
-    tabCopy.append(text('strong', project.name), text('small', `${project.type} · ${project.period}`));
-    tab.append(tabCopy);
-
-    const article = text('article', '', 'project-card project-panel');
-    article.id = panelId;
-    article.setAttribute('role', 'tabpanel');
-    article.setAttribute('aria-labelledby', tabId);
-    article.tabIndex = 0;
-    article.hidden = index !== 0;
+  projects.forEach((project) => {
+    const article = text('article', '', 'project-card');
     const meta = text('div', '', 'project-meta');
-    meta.append(text('h3', project.name, 'project-name'));
-    meta.append(text('p', project.type, 'project-type'));
-    meta.append(text('p', project.period, 'project-period'));
-    const relationship = project.relationship;
-    const diagram = text('div', '', 'project-diagram');
-    diagram.setAttribute('role', 'img');
-    diagram.setAttribute('aria-label', `${relationship.left} connects through ${relationship.bridge} to ${relationship.right}`);
-    const leftPole = text('div', '', 'project-pole');
-    leftPole.append(text('small', 'THE GAP'), text('strong', relationship.left));
-    const bridge = text('div', '', 'project-bridge');
-    bridge.append(text('span', ''), text('b', relationship.bridge), text('span', ''));
-    const rightPole = text('div', '', 'project-pole project-pole-right');
-    rightPole.append(text('small', 'THE NEED'), text('strong', relationship.right));
-    diagram.append(leftPole, bridge, rightPole);
-    const story = text('div', '', 'story-explorer');
-    const stageTabs = text('div', '', 'story-steps');
-    stageTabs.setAttribute('role', 'tablist');
-    stageTabs.setAttribute('aria-label', `${project.name} story stages`);
-    const stagePanel = text('div', '', 'story-stage');
-    stagePanel.setAttribute('role', 'tabpanel');
-    stagePanel.tabIndex = 0;
-    const stageLabel = text('p', '', 'story-label');
-    const stageCopy = text('p', '', 'stage-copy');
-    stagePanel.append(stageLabel, stageCopy);
-    const stages = [
-      { label: labels.problemLabel || 'THE GAP', copy: project.problem },
-      { label: labels.responseLabel || 'WHAT I BUILT', copy: project.approach },
-      { label: labels.outcomeLabel || 'OUTCOME', copy: project.outcome }
-    ];
-    const stageButtons = stages.map((stage, stageNumber) => {
-      const stageId = `${tabId}-stage-${stageNumber + 1}`;
-      const button = text('button', stage.label, 'story-step');
-      button.type = 'button';
-      button.id = stageId;
-      button.setAttribute('role', 'tab');
-      button.setAttribute('aria-controls', `${panelId}-story`);
-      button.setAttribute('aria-selected', 'false');
-      button.tabIndex = -1;
-      stageTabs.append(button);
-      return button;
+    const name = text('h3', project.name, 'project-name');
+    meta.append(name, text('p', project.type, 'project-type'), text('p', project.period, 'project-period'));
+
+    const details = text('div', '', 'project-details');
+    [
+      ['Why I made it', project.problem],
+      ['What I built', project.approach],
+      ['Result', project.outcome]
+    ].forEach(([label, copy]) => {
+      const item = text('div', '', 'project-detail');
+      item.append(text('h4', label), text('p', copy));
+      details.append(item);
     });
-    stagePanel.id = `${panelId}-story`;
-    const activateStage = (stageNumber, moveFocus = false) => {
-      stageButtons.forEach((button, buttonIndex) => {
-        const selected = buttonIndex === stageNumber;
-        button.setAttribute('aria-selected', String(selected));
-        button.tabIndex = selected ? 0 : -1;
-      });
-      stagePanel.setAttribute('aria-labelledby', stageButtons[stageNumber].id);
-      stageLabel.textContent = stages[stageNumber].label;
-      stageCopy.textContent = stages[stageNumber].copy;
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && typeof stagePanel.animate === 'function') {
-        stagePanel.animate([{ opacity: .45, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 280, easing: 'cubic-bezier(.2,.75,.2,1)' });
-      }
-      if (moveFocus) stageButtons[stageNumber].focus();
-    };
-    stageButtons.forEach((button, stageNumber) => {
-      button.addEventListener('click', () => activateStage(stageNumber));
-      button.addEventListener('keydown', (event) => {
-        let nextStage;
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextStage = (stageNumber + 1) % stageButtons.length;
-        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextStage = (stageNumber - 1 + stageButtons.length) % stageButtons.length;
-        else if (event.key === 'Home') nextStage = 0;
-        else if (event.key === 'End') nextStage = stageButtons.length - 1;
-        else return;
-        event.preventDefault();
-        activateStage(nextStage, true);
-      });
-    });
-    activateStage(0);
-    story.append(stageTabs, stagePanel);
+
+    article.append(meta, details);
     if (project.stack.length) {
       const tags = text('div', '', 'project-tags');
       project.stack.forEach((item) => tags.append(text('span', item)));
-      story.append(tags);
+      article.append(tags);
     }
-    article.append(meta, diagram, story);
     if (project.link) {
       const link = text('a', 'View project ↗', 'project-link');
       link.href = project.link;
       link.target = '_blank';
       link.rel = 'noreferrer';
-      meta.append(link);
+      article.append(link);
     }
-    tabs.append(tab);
-    panels.append(article);
-    article._resetStory = () => activateStage(0);
+    root.append(article);
   });
-
-  const tabButtons = $$('[role="tab"]', tabs);
-  const panelElements = $$('.project-panel', panels);
-  const activateTab = (index, moveFocus = false) => {
-    tabButtons.forEach((tab, tabIndex) => {
-      const selected = tabIndex === index;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      panelElements[tabIndex].hidden = !selected;
-      panelElements[tabIndex].classList.toggle('project-panel-enter', selected);
-      if (selected) panelElements[tabIndex]._resetStory();
-    });
-    if (moveFocus) tabButtons[index].focus();
-  };
-  tabButtons.forEach((tab, index) => {
-    tab.addEventListener('click', () => activateTab(index));
-    tab.addEventListener('keydown', (event) => {
-      let nextIndex;
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % tabButtons.length;
-      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
-      else if (event.key === 'Home') nextIndex = 0;
-      else if (event.key === 'End') nextIndex = tabButtons.length - 1;
-      else return;
-      event.preventDefault();
-      activateTab(nextIndex, true);
-    });
-  });
-  root.append(tabs, panels);
-  activateTab(0);
 }
 
 function renderExperience(items) {
@@ -263,6 +167,23 @@ function renderExperience(items) {
     article.append(detail);
     root.append(article);
   });
+}
+
+function renderRecommendation(recommendation) {
+  const root = $('#recommendation-content');
+  if (!root || !recommendation) return;
+  const header = text('header', '', 'recommendation-header');
+  header.append(text('p', 'LinkedIn recommendation', 'recommendation-label'));
+  const attribution = text('div', '', 'recommendation-attribution');
+  attribution.append(
+    text('h2', recommendation.name, 'recommendation-name'),
+    text('p', recommendation.role, 'recommendation-role'),
+    text('p', recommendation.context, 'recommendation-context')
+  );
+  header.append(attribution);
+  const quote = text('blockquote', '', 'recommendation-quote');
+  recommendation.paragraphs.forEach((paragraph) => quote.append(text('p', paragraph)));
+  root.append(header, quote);
 }
 
 function renderSkills(groups) {
