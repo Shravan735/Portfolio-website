@@ -100,7 +100,6 @@ async function loadPortfolio() {
   $('#year').textContent = String(new Date().getFullYear());
   observeSections();
   setupScrollProgress();
-  setupMapMotion();
 }
 
 function renderProjects(projects, labels) {
@@ -327,7 +326,6 @@ function setupMapMotion() {
   });
 }
 
-setupCursorAnimation();
 loadPortfolio().catch((error) => {
   console.error(error);
 });

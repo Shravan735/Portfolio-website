@@ -734,3 +734,22 @@ main { counter-reset: portfolio-section; }
 @media (max-width: 520px) {
   .hero { padding-block: 32px 28px; }
 }
+
+/* Keep the portfolio responsive without continuous or scroll-triggered effects. */
+body::before { filter: none; animation: none; }
+.motion-enabled .reveal,
+.motion-enabled .motion-in,
+.motion-enabled .gap-map.motion-in.is-visible,
+.motion-enabled .hero-copy.is-visible > * {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+.gap-map { transform: none; transition: none; }
+.cursor-follow { display: none !important; }
+@media (hover: hover) and (pointer: fine) {
+  body, body * { cursor: auto !important; }
+  a, button { cursor: pointer !important; }
+  input, textarea { cursor: text !important; }
+}
